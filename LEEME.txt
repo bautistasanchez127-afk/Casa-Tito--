@@ -1,6 +1,8 @@
 CASA TITO — CATÁLOGO WEB DE LANZAMIENTO
 
-El catálogo tiene 68 productos en cinco categorías: Pinturas y látex, Membranas, Construcción, Hogar y Mantenimiento (Blancaley, Murella, Penetrit, Sinteplast, Emapi, Aero Fácil, Cerroclor y otras marcas). Las demás categorías siguen visibles con el aviso "Próximamente".
+El catálogo tiene 68 productos en cinco categorías: Pinturas y látex, Membranas, Construcción, Hogar y Mantenimiento (Blancaley, Murella, Penetrit, Sinteplast, Emapi, Aero Fácil, Cerroclor y otras marcas). Las demás categorías (tornillería y herramientas) siguen visibles y abren WhatsApp con la consulta escrita.
+
+Cada ficha tiene su propio enlace (#producto/nombre-marca) y un botón para compartirlo. La consulta se arma con cantidades, queda guardada en el navegador del cliente y se manda en un solo mensaje de WhatsApp. Las presentaciones de distinto tamaño muestran el precio por litro o por kilo, calculado con los precios publicados.
 
 La presentación dibuja el logo oficial (la casita con techo rojo y "CASA TITO") en cada carga y la escena se abre con forma de casa hacia la portada, donde gira una casa 3D con las cifras de la casa. Respeta la preferencia del navegador para reducir movimiento. Sin 3D disponible, se muestra el logo.
 

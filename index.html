@@ -64,6 +64,10 @@
           "longitude": -64.2306229
         },
         "hasMap": "https://maps.google.com/?cid=532302601172370895",
+        "sameAs": [
+          "https://www.instagram.com/casatito.ar/",
+          "https://maps.google.com/?cid=532302601172370895"
+        ],
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -87,25 +91,34 @@
     /* Medición de visitas con Google Analytics 4. Apagada mientras GA_ID esté vacío.
        Propiedad «casatito.com.ar» de la cuenta de Analytics «Casa Tito» (creada el 2026-11-15). Para apagarla, dejar GA_ID vacío.
        La librería se pide recién después de cargar la página, para no trabar la presentación.
-       Cuenta además los clics a WhatsApp, «Cómo llegar», correo y teléfono, con la parte de la página. */
+       Solo manda datos desde casatito.com.ar: en una prueba en la PC los eventos quedan en
+       window.ctEventos (se ven en la consola) y no ensucian los números reales.
+       Cuenta los clics a WhatsApp, «Cómo llegar», correo, teléfono, Instagram y opiniones, con la parte
+       de la página y el producto; el catálogo suma fichas vistas, consultas armadas, búsquedas y enlaces compartidos. */
     (function () {
       var GA_ID = "G-11G084L2H1";
-      window.ctMedir = function () {};
-      if (!GA_ID) return;
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      gtag("js", new Date());
-      gtag("config", GA_ID);
-      window.ctMedir = function (evento, datos) { gtag("event", evento, datos || {}); };
-      function cargar() {
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-        document.head.appendChild(s);
+      var EN_LINEA = location.hostname === "casatito.com.ar";
+      window.ctEventos = [];
+      window.ctMedir = function (evento, datos) { window.ctEventos.push([evento, datos || {}]); };
+      if (GA_ID && EN_LINEA) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", GA_ID);
+        window.ctMedir = function (evento, datos) { gtag("event", evento, datos || {}); };
+        var cargar = function () {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+          document.head.appendChild(s);
+        };
+        if (document.readyState === "complete") setTimeout(cargar, 1500);
+        else window.addEventListener("load", function () { setTimeout(cargar, 1500); }, { once: true });
       }
-      if (document.readyState === "complete") setTimeout(cargar, 1500);
-      else window.addEventListener("load", function () { setTimeout(cargar, 1500); }, { once: true });
       function zona(el) {
+        if (el.closest(".category-soon")) return "categoria_sin_web";
+        if (el.closest(".no-results")) return "busqueda_sin_resultado";
+        if (el.closest(".catalog-footnote")) return "pie_catalogo";
         if (el.closest(".product-card")) return "catalogo";
         if (el.closest(".feature-card")) return "destacados";
         if (el.closest(".product-modal")) return "ficha_producto";
@@ -115,6 +128,10 @@
         return s ? s.id : "otra";
       }
       function producto(el) {
+        if (el.closest(".product-modal")) {
+          var t = document.getElementById("product-modal-title");
+          return t && t.textContent ? t.textContent.trim().slice(0, 80) : undefined;
+        }
         var c = el.closest(".product-card, .feature-card");
         var n = c && c.querySelector("h3, h4");
         return n ? n.textContent.trim().slice(0, 80) : undefined;
@@ -122,8 +139,9 @@
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[href]");
         if (!a) return;
-        var h = a.getAttribute("href") || "", ev = "";
-        if (h.indexOf("wa.me/") !== -1) ev = "clic_whatsapp";
+        var h = a.getAttribute("href") || "", ev = a.getAttribute("data-medir") || "";
+        if (ev) { /* el enlace dice qué contar (Instagram, opiniones) */ }
+        else if (h.indexOf("wa.me/") !== -1) ev = "clic_whatsapp";
         else if (/google\.[a-z.]+\/maps|maps\.google\./.test(h)) ev = "clic_como_llegar";
         else if (h.indexOf("mailto:") === 0) ev = "clic_correo";
         else if (h.indexOf("tel:") === 0) ev = "clic_telefono";
@@ -793,6 +811,14 @@ button { border: 0; background: none; cursor: pointer; }
 .no-results { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 44px 0; color: var(--ct-muted); }
 .no-results strong { color: var(--ct-blue); font: 800 1.5rem var(--font-display); }
 .catalog-footnote { margin: var(--sp-7) 0 0; color: var(--ct-muted); font-size: var(--fs-xs); }
+.catalog-footnote a { color: var(--ct-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.catalog-footnote a:hover { color: var(--ct-red); }
+.no-results span { max-width: 56ch; }
+.no-results__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+/* Categorías que todavía no están en la web: cada una abre WhatsApp con la consulta escrita */
+a.category-soon__item { transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease; }
+a.category-soon__item:hover { border-color: var(--ct-blue); }
+a.category-soon__item span { color: var(--ct-blue); }
 .catalog-noscript { padding: 16px; background: var(--ct-plate); border-left: 3px solid var(--ct-red); }
 
 /* =========================================================================
@@ -1015,7 +1041,24 @@ button { border: 0; background: none; cursor: pointer; }
 .product-modal__price { margin: 0; color: var(--ct-blue); font: 800 2.25rem/1.05 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .product-modal__code, .product-modal__notice { margin: 3px 0 0; color: var(--ct-muted); font-size: 12.5px; }
 .product-modal__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
-.product-modal__actions .button { width: 100%; }
+.product-modal__actions .button { width: 100%; gap: 7px; padding: 0 12px; }
+/* Precio por litro o kilo: compara presentaciones de distinto tamaño (sale de los precios publicados) */
+.variant-option__price { display: grid; justify-items: end; row-gap: 1px; }
+.variant-option__unit { color: var(--ct-muted); font: 600 11.5px/1.2 var(--font-text); letter-spacing: 0; }
+.product-modal__unit { margin: 4px 0 0; color: var(--ct-blue-600); font-size: var(--fs-xs); font-weight: 700; }
+/* Cantidad: va en el mensaje de WhatsApp. Botones rectos, como el resto de la marca. */
+.qty { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.qty__label { color: var(--ct-text); font-size: var(--fs-xs); font-weight: 700; }
+.qty__control { display: inline-flex; align-items: stretch; border: 1px solid var(--ct-line); border-radius: var(--r-xs); }
+.qty__btn { width: 44px; min-height: 44px; color: var(--ct-blue); font: 700 1.25rem/1 var(--font-text); transition: background-color var(--t-fast) ease; }
+.qty__btn:hover { background: var(--ct-blue-50); }
+.qty__btn:disabled { color: var(--ct-muted); opacity: .45; cursor: default; background: none; }
+.qty__input { width: 56px; padding: 0; border: 0; border-inline: 1px solid var(--ct-line); border-radius: 0; color: var(--ct-ink); background: var(--ct-white); font: 800 1rem var(--font-display); text-align: center; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.qty__input::-webkit-inner-spin-button, .qty__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* Compartir: copia o comparte el enlace propio de la ficha */
+.product-modal__share { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; padding: 0; color: var(--ct-blue); font-size: var(--fs-xs); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.product-modal__share .icon { width: 16px; height: 16px; }
+.product-modal__share:hover { color: var(--ct-red); }
 
 /* =========================================================================
    Responsive
@@ -1449,7 +1492,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         <a href="#contacto">Contacto</a>
       </nav>
       <div class="nav-actions">
-        <a class="button button--red nav-whatsapp" href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Consultar por WhatsApp</span></a>
+        <a class="button button--red nav-whatsapp" href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Consultar por WhatsApp</span></a>
         <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -1546,7 +1589,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           <h2 class="section-title" id="catalog-title">Nuestro <em>catálogo.</em></h2>
         </div>
         <div class="category-grid" id="categorias" role="group" aria-label="Categorías del catálogo"><div id="category-grid" style="display:contents"></div></div>
-        <div class="category-soon" id="category-soon" aria-label="Categorías próximamente"></div>
+        <div class="category-soon" id="category-soon" role="group" aria-label="Más categorías: consultanos por WhatsApp"></div>
       </div>
     </section>
 
@@ -1563,8 +1606,8 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         </div>
         <div id="product-grid"></div>
         <noscript><p class="catalog-noscript">Para ver el catálogo necesitás JavaScript activado. También podés <a href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito.">escribirnos por WhatsApp</a>.</p></noscript>
-        <div class="no-results" id="no-results" hidden><strong>No encontramos esa coincidencia.</strong><span>Probá con otra palabra o consultanos directamente.</span><button class="button button--outline" type="button" id="reset-search">Ver todo el catálogo</button></div>
-        <p class="catalog-footnote">Las demás categorías se suman próximamente. ¿Buscás otro producto? Escribinos y te ayudamos.</p>
+        <div class="no-results" id="no-results" hidden><strong>No lo encontramos en la web.</strong><span>Preguntanos por WhatsApp y, si tenés una foto, mandala: te decimos si lo tenemos en el local.</span><div class="no-results__actions"><a class="button button--red" id="no-results-wa" href="https://wa.me/5493517535587?text=Hola%2C%20Casa%20Tito.%20Busco%20un%20producto%20que%20no%20encontr%C3%A9%20en%20la%20web.%20Les%20mando%20una%20foto." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a><button class="button button--outline" type="button" id="reset-search">Ver todo el catálogo</button></div></div>
+        <p class="catalog-footnote">En la web mostramos una parte: en el local hay más de 6000 artículos. ¿No encontrás lo que buscás? <a href="https://wa.me/5493517535587?text=Hola%2C%20Casa%20Tito.%20Busco%20un%20producto%20que%20no%20encontr%C3%A9%20en%20la%20web.%20Les%20mando%20una%20foto." target="_blank" rel="noopener noreferrer">Mandanos una foto por WhatsApp</a> y te decimos si lo tenemos.</p>
       </div>
     </section>
 
@@ -1768,7 +1811,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           <h2 class="section-title" id="contact-title">Te <em>ayudamos.</em></h2>
           <p class="contact__lead">Consultanos por productos, precios y disponibilidad. Si no encontrás lo que buscás, escribinos.</p>
           <div class="contact__actions">
-            <a class="button button--red" href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Consultar por WhatsApp</a>
+            <a class="button button--red" href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
             <a class="button button--ghost-light" href="#catalogo">Volver al catálogo</a>
           </div>
         </div>
@@ -1776,6 +1819,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           <a class="contact-card" href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer"><span class="contact-card__label">WhatsApp</span><span class="contact-card__value">351 753-5587</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="contact-card" href="mailto:casatito.sas@gmail.com"><span class="contact-card__label">Correo</span><span class="contact-card__value">casatito.sas@gmail.com</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="contact-card" href="https://maps.google.com/?cid=532302601172370895" target="_blank" rel="noopener noreferrer"><span class="contact-card__label">Dirección</span><span class="contact-card__value">Av. Fuerza Aérea Argentina 3118 (Ruta&nbsp;20), Córdoba</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="contact-card" href="https://maps.google.com/?cid=532302601172370895" target="_blank" rel="noopener noreferrer" data-medir="clic_opiniones"><span class="contact-card__label">Opiniones en Google</span><span class="contact-card__value">Más de 500 opiniones · dejá la tuya</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <div class="contact-card"><span class="contact-card__label">Horarios</span><span class="contact-card__value contact-card__value--hours">Lunes a sábado: 8&nbsp;a&nbsp;19&nbsp;h<br>Domingo: cerrado</span></div>
         </div>
       </div>
@@ -1789,7 +1833,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           <a class="footer-brand" href="#inicio" aria-label="Casa Tito, volver al inicio"><svg class="ct-logo" viewBox="0 0 220 84" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="ct-logo__roof-shadow" d="M3 40 L110 6 L217 40"/><path class="ct-logo__roof" d="M3 40 L110 6 L217 40"/><path class="ct-logo__wall" d="M17 36 V76 M203 36 V76"/><path class="ct-logo__base" d="M17 76 H56 M203 76 H164"/><text class="ct-logo__since" x="110.5" y="81" text-anchor="middle">Desde 1953</text><text class="ct-logo__text" x="110" y="63" text-anchor="middle"><tspan>CASA </tspan><tspan class="ct-logo__accent">TITO</tspan></text></svg></a>
         </div>
         <div class="footer-col"><h3>Explorar</h3><a href="#catalogo">Catálogo</a><a href="#categorias">Categorías</a><a href="#casa-tito">Nuestra historia</a></div>
-        <div class="footer-col"><h3>Contacto</h3><a href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer">WhatsApp · 351 753-5587</a><a href="mailto:casatito.sas@gmail.com">casatito.sas@gmail.com</a><a href="https://maps.google.com/?cid=532302601172370895" target="_blank" rel="noopener noreferrer">Av. Fuerza Aérea Argentina 3118 (Ruta&nbsp;20), Córdoba</a><span>Lun. a sáb. 8&nbsp;a&nbsp;19&nbsp;h</span><a href="#contacto">Consultas</a></div>
+        <div class="footer-col"><h3>Contacto</h3><a href="https://wa.me/5493517535587?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20productos%20de%20Casa%20Tito." target="_blank" rel="noopener noreferrer">WhatsApp · 351 753-5587</a><a href="mailto:casatito.sas@gmail.com">casatito.sas@gmail.com</a><a href="https://maps.google.com/?cid=532302601172370895" target="_blank" rel="noopener noreferrer">Av. Fuerza Aérea Argentina 3118 (Ruta&nbsp;20), Córdoba</a><span>Lun. a sáb. 8&nbsp;a&nbsp;19&nbsp;h</span><a href="#contacto">Consultas</a><a href="https://www.instagram.com/casatito.ar/" target="_blank" rel="noopener noreferrer" data-medir="clic_instagram">Instagram · @casatito.ar</a><a href="https://maps.google.com/?cid=532302601172370895" target="_blank" rel="noopener noreferrer" data-medir="clic_opiniones">Opiniones en Google</a></div>
       </div>
       <div class="footer-bottom"><span>© <span id="current-year"></span> Casa Tito. Desde 1953, cerca tuyo. Parte de la Red Disensa. Usamos Google Analytics para contar visitas.</span><button class="link-button" type="button" id="replay-intro">Ver la presentación otra vez</button></div>
     </div>
@@ -1812,13 +1856,23 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         <fieldset class="product-modal__variant" id="product-modal-variant-wrap" hidden><legend>Elegí una presentación</legend><div class="variant-list" id="product-modal-variants"></div></fieldset>
         <div class="product-modal__summary">
           <p class="product-modal__price" id="product-modal-price" aria-live="polite"></p>
+          <p class="product-modal__unit" id="product-modal-unit" hidden></p>
           <p class="product-modal__code" id="product-modal-code"></p>
           <p class="product-modal__notice">Precio de referencia. Confirmá precio y disponibilidad por WhatsApp.</p>
         </div>
+        <div class="qty">
+          <label class="qty__label" for="product-modal-qty">Cantidad</label>
+          <div class="qty__control">
+            <button class="qty__btn" type="button" data-qty-step="-1" aria-label="Uno menos" aria-controls="product-modal-qty">−</button>
+            <input class="qty__input" id="product-modal-qty" type="number" inputmode="numeric" min="1" max="999" step="1" value="1">
+            <button class="qty__btn" type="button" data-qty-step="1" aria-label="Uno más" aria-controls="product-modal-qty">+</button>
+          </div>
+        </div>
         <div class="product-modal__actions">
-          <a class="button button--red" id="product-modal-whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a class="button button--red" id="product-modal-whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
           <button class="button button--outline" id="product-modal-query" type="button"></button>
         </div>
+        <button class="product-modal__share" id="product-modal-share" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Compartir este producto</button>
       </div>
     </section>
   </div>
@@ -1828,7 +1882,10 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3v-14z"></path><path d="M8 10h8M8 13h5"></path></symbol>
+      <!-- Ícono de WhatsApp (globo con teléfono), relleno: se reconoce de un vistazo en los botones que abren WhatsApp -->
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 13.3 7.4 4.4M15.7 6.3l-7.4 4.4"></path></symbol>
       <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"></path></symbol>
       <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"></path></symbol>
       <symbol id="t-hammer" viewBox="0 0 24 24"><path vector-effect="non-scaling-stroke" d="M4 4h10l4 3H4z"/><path vector-effect="non-scaling-stroke" d="M8.5 7v14h3V7"/></symbol>
@@ -3660,8 +3717,10 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           .map(src => `<img src="${productImageSrc(src)}" alt="" loading="lazy" decoding="async">`).join("");
         return `<button class="category-card reveal" style="--d:${index * 90}ms" type="button" data-category="${category.id}" aria-label="${category.name}, ver productos"><span class="category-card__txt"><span class="category-card__number">${number} · ${count} ${count === 1 ? "producto" : "productos"}</span><span class="category-card__title">${category.name}</span><span class="category-card__short">${category.short}</span></span><span class="category-card__go">Ver productos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="category-card__imgs" aria-hidden="true">${images}</span></button>`;
       }).join("");
+      /* Las categorías que todavía no están en la web no dicen «Próximamente» (parecía que no se venden):
+         cada una abre WhatsApp con la consulta escrita. */
       $("#category-soon").innerHTML = categories.filter(category => !launchCategoryIds.has(category.id))
-        .map((category, index) => `<div class="category-soon__item reveal" style="--d:${index * 60}ms"><strong>${category.name}</strong><span>Próximamente</span></div>`).join("");
+        .map((category, index) => `<a class="category-soon__item reveal" style="--d:${index * 60}ms" href="${whatsappLink(`Hola, Casa Tito. Busco ${category.name.toLowerCase()}. ¿Me pueden ayudar?`)}" target="_blank" rel="noopener noreferrer" aria-label="${category.name}: consultar por WhatsApp"><strong>${category.name}</strong><span>Consultanos por WhatsApp</span></a>`).join("");
       $$(".category-card[data-category]").forEach(card => card.addEventListener("click", () => {
         setCategory(card.dataset.category);
         $("#productos").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
@@ -3681,6 +3740,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
     }
 
     let modalVariantIndex = 0;
+    let modalQty = 1;
     let activeModalProductId = null;
     let lastModalTrigger = null;
 
@@ -3690,6 +3750,91 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
     function queryContains(productId, variantIndex) {
       return queryItems.some(item => item.productId === productId && (variantIndex == null || item.variantIndex === variantIndex));
     }
+    function queryItemFor(productId, variantIndex) {
+      return queryItems.find(item => item.productId === productId && item.variantIndex === variantIndex) || null;
+    }
+    const clampQty = value => Math.min(999, Math.max(1, Math.round(Number(value)) || 1));
+
+    /* — Consulta guardada en este navegador: si el cliente recarga o vuelve otro día (hasta 30 días), sigue ahí.
+         Se guarda por código de presentación, así un cambio en el orden del catálogo no la mezcla. — */
+    const QUERY_KEY = "ct-consulta";
+    const QUERY_DAYS = 30;
+    function saveQuery() {
+      try {
+        if (!queryItems.length) { localStorage.removeItem(QUERY_KEY); return; }
+        const items = queryItems.map(item => {
+          const product = products.find(entry => entry.id === item.productId);
+          const variant = product ? variantsFor(product)[item.variantIndex] : null;
+          return { id: item.productId, codigo: variant?.code || "", presentacion: variant?.label || "", cantidad: item.qty };
+        });
+        localStorage.setItem(QUERY_KEY, JSON.stringify({ guardada: Date.now(), items }));
+      } catch (error) { /* sin almacenamiento: la consulta vale solo para esta visita */ }
+    }
+    function loadQuery() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(QUERY_KEY) || "null");
+        if (!saved || !Array.isArray(saved.items)) return;
+        if (Date.now() - Number(saved.guardada || 0) > QUERY_DAYS * 864e5) { localStorage.removeItem(QUERY_KEY); return; }
+        queryItems = saved.items.map(item => {
+          const product = products.find(entry => entry.id === item.id);
+          if (!product) return null;
+          const index = variantsFor(product).findIndex(variant => item.codigo ? variant.code === item.codigo : variant.label === item.presentacion);
+          return index < 0 ? null : { productId: product.id, variantIndex: index, qty: clampQty(item.cantidad) };
+        }).filter(Boolean);
+      } catch (error) { queryItems = []; }
+    }
+
+    /* — Precio por litro o por kilo: ayuda a comparar presentaciones de distinto tamaño.
+         Sale de los precios publicados; solo se muestra si hay por lo menos dos tamaños distintos. — */
+    const SIZE_PATTERNS = [
+      [/(\d+(?:[.,]\d+)?(?:\/\d+)?)\s*kg(?![a-z])/i, "masa", 1000],
+      [/(\d+(?:[.,]\d+)?(?:\/\d+)?)\s*g(?![a-z])/i, "masa", 1],
+      [/(\d+(?:[.,]\d+)?(?:\/\d+)?)\s*L(?![a-zA-Z])/, "volumen", 1000],
+      [/(\d+(?:[.,]\d+)?(?:\/\d+)?)\s*(?:cc|ml|cm³)/i, "volumen", 1]
+    ];
+    function sizeOf(label) {
+      const size = {};
+      SIZE_PATTERNS.forEach(([pattern, dimension, factor]) => {
+        if (size[dimension]) return;
+        const match = String(label).match(pattern);
+        if (!match) return;
+        const [whole, divisor] = match[1].replace(",", ".").split("/");
+        const amount = Number(whole) / (divisor ? Number(divisor) : 1);
+        if (amount > 0) size[dimension] = amount * factor;
+      });
+      return size;
+    }
+    function unitPrices(product) {
+      const variants = variantsFor(product);
+      if (variants.length < 2) return [];
+      const sizes = variants.map(variant => sizeOf(variant.label));
+      const dimension = ["masa", "volumen"].find(name => sizes.every(size => size[name]));
+      if (!dimension || new Set(sizes.map(size => size[dimension])).size < 2) return [];
+      return variants.map((variant, index) => {
+        const amount = priceAmount(variant.price);
+        if (!Number.isFinite(amount)) return "";
+        const perUnit = Math.round(amount / sizes[index][dimension] * 1000);
+        return `$${perUnit.toLocaleString("es-AR")} ${dimension === "masa" ? "por kilo" : "por litro"}`;
+      });
+    }
+
+    /* — Enlace propio por producto: casatito.com.ar/#producto/blanca-plus-blancaley abre su ficha.
+         Sirve para compartirlo por WhatsApp o Instagram. Con enlace, la presentación no se repite. — */
+    const PRODUCT_HASH = "#producto/";
+    const slugify = value => plain(value).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const productSlugs = new Map();
+    products.forEach(product => {
+      let slug = slugify(`${product.name} ${product.brand}`) || product.id;
+      if ([...productSlugs.values()].includes(slug)) slug = `${slug}-${product.id}`;
+      productSlugs.set(product.id, slug);
+    });
+    function productFromHash() {
+      if (!location.hash.startsWith(PRODUCT_HASH)) return null;
+      let slug = location.hash.slice(PRODUCT_HASH.length).split(/[/?&]/)[0];
+      try { slug = decodeURIComponent(slug); } catch (error) { /* se usa tal cual */ }
+      return products.find(product => productSlugs.get(product.id) === slug || product.id === slug) || null;
+    }
+    const productUrl = product => `${location.origin}${location.pathname}${PRODUCT_HASH}${productSlugs.get(product.id)}`;
     function priceAmount(value) {
       return Number(String(value).replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", ".")) || Number.POSITIVE_INFINITY;
     }
@@ -3731,7 +3876,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       const quick = whatsappLink(`Hola, Casa Tito. Quiero consultar por ${variantLine(product, cheapestVariant(product))}. ¿Podrían confirmarme precio y disponibilidad?`);
       return `
         <article class="product-card${animate ? " reveal" : ""}" data-product-open="${product.id}"${animate ? ` style="--d:${(index % 4) * 70}ms"` : ""}>
-          <div class="product-art product-art--${product.art}${product.image ? " product-art--photo" : ""}"><span class="product-art__tag">${product.tag}</span>${productArtMarkup(product)}<a class="product-card__wa" href="${quick}" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: ${escapeHTML(product.name)}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a></div>
+          <div class="product-art product-art--${product.art}${product.image ? " product-art--photo" : ""}"><span class="product-art__tag">${product.tag}</span>${productArtMarkup(product)}<a class="product-card__wa" href="${quick}" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: ${escapeHTML(product.name)}"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
           <div class="product-card__body">
             <span class="product-card__category">${categoryMap[product.category].name}</span>
             <h4>${product.name}</h4>
@@ -3742,13 +3887,19 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
     }
 
     let productsRendered = false;
+    let lastVisibleCount = products.length;
     function renderProducts() {
       const animate = !productsRendered;
       productsRendered = true;
       const query = $("#catalog-search").value.trim();
       const visibleProducts = products.filter(product => launchCategoryIds.has(product.category) && (activeCategory === "all" || product.category === activeCategory) && productMatches(product, query));
+      lastVisibleCount = visibleProducts.length;
       $("#catalog-status").textContent = `${visibleProducts.length} ${visibleProducts.length === 1 ? "producto" : "productos"}`;
       $("#no-results").hidden = visibleProducts.length > 0;
+      /* Sin resultados: el botón de WhatsApp lleva escrito lo que buscó */
+      if (!visibleProducts.length) $("#no-results-wa").href = whatsappLink(query
+        ? `Hola, Casa Tito. Busco: ${query}. ¿Lo tienen? Si hace falta, les mando una foto.`
+        : "Hola, Casa Tito. Busco un producto que no encontré en la web. Les mando una foto.");
       $("#product-grid").innerHTML = categories.filter(category => launchCategoryIds.has(category.id)).map(category => {
         const items = visibleProducts.filter(product => product.category === category.id);
         if (!items.length) return "";
@@ -3760,14 +3911,36 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       const url = whatsappUrl();
       return url ? `${url}?text=${encodeURIComponent(message)}` : "#contacto";
     }
-    function variantLine(product, variant) {
-      return `${product.name} — ${variant.label} — ${variant.price || "Consultar precio"}${variant.code ? ` — Código: ${variant.code}` : ""}`;
+    function variantLine(product, variant, qty) {
+      return `${product.name} — ${variant.label} — ${variant.price || "Consultar precio"}${variant.code ? ` — Código: ${variant.code}` : ""}${qty ? ` — Cantidad: ${qty}` : ""}`;
+    }
+    /* Cantidad de la ficha: si esa presentación ya está en la consulta, se muestra (y se cambia) la suya. */
+    function syncModalQty(product) {
+      const item = queryItemFor(product.id, modalVariantIndex);
+      if (item) modalQty = item.qty;
+      const input = $("#product-modal-qty");
+      input.value = modalQty;
+      $('[data-qty-step="-1"]').disabled = modalQty <= 1;
+      $('[data-qty-step="1"]').disabled = modalQty >= 999;
+      const variant = variantsFor(product)[modalVariantIndex];
+      $("#product-modal-whatsapp").href = whatsappLink(`Hola, Casa Tito. Quiero consultar por ${variantLine(product, variant, modalQty)}. ¿Podrían confirmarme precio y disponibilidad?`);
+    }
+    function setModalQty(value) {
+      const product = products.find(item => item.id === activeModalProductId);
+      if (!product) return;
+      modalQty = clampQty(value);
+      const item = queryItemFor(product.id, modalVariantIndex);
+      if (item && item.qty !== modalQty) { item.qty = modalQty; saveQuery(); renderQueryTray(); }
+      syncModalQty(product);
     }
     function syncModalVariant(product, index) {
       const variants = variantsFor(product);
       modalVariantIndex = Math.max(0, Math.min(index, variants.length - 1));
       const variant = variants[modalVariantIndex];
       $("#product-modal-price").textContent = variant.price || "Consultar precio";
+      const unit = unitPrices(product)[modalVariantIndex] || "";
+      $("#product-modal-unit").textContent = unit;
+      $("#product-modal-unit").hidden = !unit;
       $("#product-modal-code").textContent = `${variant.label}${variant.code ? ` · Código: ${variant.code}` : ""}`;
       const image = $("#product-modal-image");
       const imagePath = productImageSrc(variant.image || product.image);
@@ -3779,13 +3952,23 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         option.classList.toggle("is-selected", selected);
         $("input", option).checked = selected;
       });
-      $("#product-modal-whatsapp").href = whatsappLink(`Hola, Casa Tito. Quiero consultar por ${variantLine(product, variant)}. ¿Podrían confirmarme precio y disponibilidad?`);
+      syncModalQty(product);
       const add = $("#product-modal-query");
       add.textContent = queryContains(product.id, modalVariantIndex) ? "Quitar de mi consulta" : "Sumar a mi consulta";
     }
-    function openProductDetail(productId, trigger) {
+    /* De dónde se abrió una ficha, para la medición */
+    function originOf(element) {
+      if (!element) return "enlace";
+      if (element.closest(".ct-marquee")) return "marquesina";
+      if (element.closest(".feature-card")) return "destacados";
+      if (element.closest(".product-card")) return "catalogo";
+      return "otra";
+    }
+    let productStatePushed = false;
+    function openProductDetail(productId, trigger, options = {}) {
       const product = products.find(item => item.id === productId);
       if (!product) return;
+      if (activeModalProductId !== product.id) modalQty = 1;
       const modal = $("#product-modal");
       const image = $("#product-modal-image");
       const fallback = $("#product-modal-fallback");
@@ -3798,32 +3981,85 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       const variants = variantsFor(product);
       const hasOptions = variants.length > 1;
       $("#product-modal-variant-wrap").hidden = !hasOptions;
-      $("#product-modal-variants").innerHTML = hasOptions ? variants.map((variant, index) => `<label class="variant-option"><input type="radio" name="product-variant" value="${index}"><span class="variant-option__label">${variant.label}</span><span class="variant-option__code">Código: ${variant.code || "Consultar"}</span><span class="variant-option__price">${variant.price || "Consultar"}</span></label>`).join("") : "";
+      const units = unitPrices(product);
+      $("#product-modal-variants").innerHTML = hasOptions ? variants.map((variant, index) => `<label class="variant-option"><input type="radio" name="product-variant" value="${index}"><span class="variant-option__label">${variant.label}</span><span class="variant-option__code">Código: ${variant.code || "Consultar"}</span><span class="variant-option__price"><span>${variant.price || "Consultar"}</span>${units[index] ? `<small class="variant-option__unit">${units[index]}</small>` : ""}</span></label>`).join("") : "";
       fallback.innerHTML = `${icon(product.icon)}<div>Imagen no disponible para este producto.</div>`;
       image.onerror = () => { image.hidden = true; fallback.hidden = false; };
       /* Se abre en la presentación de menor precio, la misma que muestra la tarjeta. */
       const cheapest = variants.reduce((best, variant, index) => priceAmount(variant.price) < priceAmount(variants[best].price) ? index : best, 0);
       syncModalVariant(product, cheapest);
+      const wasOpen = !modal.hidden;
       modal.hidden = false;
       document.body.classList.add("modal-open");
       $(".product-modal__content", modal).scrollTop = 0;
       $(".product-modal__close", modal).focus();
+      /* La dirección pasa a ser la de la ficha (se puede copiar y compartir); «atrás» la cierra. */
+      const hash = PRODUCT_HASH + productSlugs.get(product.id);
+      if (!options.fromHistory && location.hash !== hash) {
+        if (wasOpen) history.replaceState({ ctProducto: product.id }, "", hash);
+        else { history.pushState({ ctProducto: product.id }, "", hash); productStatePushed = true; }
+      }
+      window.ctMedir("ver_producto", { producto: product.name, origen: options.origin || originOf(trigger) });
     }
 
-    function closeProductDetail() {
+    let openedFromLink = false;
+    function closeProductDetail(options = {}) {
       const modal = $("#product-modal");
       if (modal.hidden) return;
       modal.hidden = true;
       document.body.classList.remove("modal-open");
       activeModalProductId = null;
-      if (lastModalTrigger?.isConnected) lastModalTrigger.focus();
+      if (!options.fromHistory && location.hash.startsWith(PRODUCT_HASH)) {
+        if (productStatePushed && history.state?.ctProducto) history.back();
+        else history.replaceState(null, "", location.pathname + location.search);
+      }
+      productStatePushed = false;
+      /* Si se entró por un enlace, al cerrar queda a la vista su tarjeta en el catálogo */
+      const revealCard = openedFromLink;
+      openedFromLink = false;
+      if (lastModalTrigger?.isConnected) {
+        if (revealCard) lastModalTrigger.closest(".product-card")?.scrollIntoView({ block: "center", behavior: "instant" });
+        lastModalTrigger.focus({ preventScroll: revealCard });
+      }
+    }
+    function openProductFromHash() {
+      const product = productFromHash();
+      if (!product) return false;
+      openProductDetail(product.id, $(`#product-grid [data-query="${product.id}"]`), { fromHistory: true, origin: "enlace" });
+      openedFromLink = true;
+      return true;
+    }
+    window.addEventListener("popstate", () => {
+      const product = productFromHash();
+      if (product) { if (activeModalProductId !== product.id) openProductDetail(product.id, $(`#product-grid [data-query="${product.id}"]`), { fromHistory: true, origin: "historial" }); }
+      else closeProductDetail({ fromHistory: true });
+    });
+
+    async function shareProduct() {
+      const product = products.find(item => item.id === activeModalProductId);
+      if (!product) return;
+      const url = productUrl(product);
+      const data = { title: `${product.name} · Casa Tito`, text: `${product.name}${product.brand ? ` ${product.brand}` : ""} en Casa Tito, la ferretería de la Ruta 20.`, url };
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+          await navigator.share(data);
+          window.ctMedir("compartir_producto", { producto: product.name, metodo: "compartir" });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        showToast("Copiamos el enlace de este producto.");
+        window.ctMedir("compartir_producto", { producto: product.name, metodo: "copiar" });
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+        window.prompt("Copiá el enlace de este producto:", url);
+      }
     }
 
     document.addEventListener("click", event => {
       if (event.target.closest(".product-modal__close") || event.target === $("#product-modal")) { closeProductDetail(); return; }
       const card = event.target.closest("[data-product-open]");
       if (!card || event.target.closest("a, input, select, textarea")) return;
-      openProductDetail(card.dataset.productOpen, event.target.closest("[data-query]") || $("[data-query]", card));
+      openProductDetail(card.dataset.productOpen, event.target.closest("[data-query]") || $("[data-query]", card), { origin: originOf(card) });
       if (card.dataset.variant) { const picked = products.find(item => item.id === card.dataset.productOpen); if (picked) syncModalVariant(picked, Number(card.dataset.variant)); }
     });
     document.addEventListener("keydown", event => {
@@ -3886,19 +4122,23 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       switchTimer = setTimeout(() => { renderProducts(); grid.classList.remove("is-switching"); }, 150);
     }
 
-    function toggleQuery(productId, variantIndex = 0) {
+    function toggleQuery(productId, variantIndex = 0, qty = 1) {
       const product = products.find(item => item.id === productId);
       if (!product) return;
       const variants = variantsFor(product);
       const index = Math.max(0, Math.min(variantIndex, variants.length - 1));
       const existing = queryItems.findIndex(item => item.productId === productId && item.variantIndex === index);
       if (existing >= 0) {
-        queryItems.splice(existing, 1);
+        const [removed] = queryItems.splice(existing, 1);
         showToast(`${product.name} (${variants[index].label}) salió de tu consulta.`);
+        window.ctMedir("quitar_consulta", { producto: product.name, presentacion: variants[index].label, cantidad: removed.qty });
       } else {
-        queryItems.push({ productId, variantIndex: index });
-        showToast(`${product.name} (${variants[index].label}) se sumó a tu consulta.`);
+        const amount = clampQty(qty);
+        queryItems.push({ productId, variantIndex: index, qty: amount });
+        showToast(`${amount > 1 ? `${amount} × ` : ""}${product.name} (${variants[index].label}) se sumó a tu consulta.`);
+        window.ctMedir("sumar_consulta", { producto: product.name, presentacion: variants[index].label, cantidad: amount });
       }
+      saveQuery();
       syncQueryButtons();
       renderQueryTray();
     }
@@ -3908,7 +4148,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         const product = products.find(product => product.id === item.productId);
         if (!product) return null;
         const variants = variantsFor(product);
-        return { product, variant: variants[item.variantIndex] || variants[0] };
+        return { product, variant: variants[item.variantIndex] || variants[0], qty: clampQty(item.qty) };
       }).filter(Boolean);
     }
     function renderQueryTray() {
@@ -3918,7 +4158,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       tray.classList.toggle("is-visible", count > 0);
       tray.setAttribute("aria-hidden", String(count === 0));
       $("#query-count").textContent = `${count} ${count === 1 ? "producto" : "productos"}`;
-      $("#query-summary").textContent = count ? selected.map(({product,variant}) => `${product.name} · ${variant.label}`).join(" · ") : "Todavía no agregaste productos a tu consulta.";
+      $("#query-summary").textContent = count ? selected.map(({ product, variant, qty }) => `${qty} × ${product.name} · ${variant.label}`).join(" · ") : "Todavía no agregaste productos a tu consulta.";
     }
 
     function whatsappUrl() {
@@ -3933,14 +4173,14 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         $("#contacto").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
         return;
       }
-      if (window.ctMedir) window.ctMedir("clic_whatsapp", { ubicacion: "consulta_productos" });
+      if (window.ctMedir) window.ctMedir("clic_whatsapp", { ubicacion: "consulta_productos", productos: queryItems.length, unidades: queryItems.reduce((sum, item) => sum + clampQty(item.qty), 0) });
       window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
     }
 
     function sendQuery() {
       const selected = selectedQueryEntries();
       if (!selected.length) return;
-      const lines = selected.map(({ product, variant }, index) => `${index + 1}. ${variantLine(product, variant)}`);
+      const lines = selected.map(({ product, variant, qty }, index) => `${index + 1}. ${variantLine(product, variant, qty)}`);
       sendWhatsApp(`Hola, Casa Tito. Quiero consultar por estas presentaciones:
 
 ${lines.join("\n")}
@@ -3991,6 +4231,7 @@ ${lines.join("\n")}
       });
     }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 
+    loadQuery();
     renderCategories();
     renderFilters();
     renderProducts();
@@ -4000,11 +4241,29 @@ ${lines.join("\n")}
     $("#current-year").textContent = new Date().getFullYear();
     $$("[data-current-year]").forEach(element => { element.textContent = new Date().getFullYear(); });
 
-    $("#catalog-search").addEventListener("input", () => { renderProducts(); });
+    /* Búsquedas: se cuentan cuando la persona deja de escribir; las que no encuentran nada dicen qué productos sumar.
+       Si parece un dato personal (correo o número largo), no se manda el texto. */
+    let searchTimer;
+    let lastMeasuredSearch = "";
+    function measureSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const term = $("#catalog-search").value.trim();
+        if (term.length < 3 || plain(term) === lastMeasuredSearch) return;
+        lastMeasuredSearch = plain(term);
+        const safeTerm = /@|\d{6,}/.test(term.replace(/[\s.-]/g, "")) ? "(dato omitido)" : term.slice(0, 60);
+        window.ctMedir(lastVisibleCount ? "search" : "busqueda_sin_resultado", { search_term: safeTerm, resultados: lastVisibleCount });
+      }, 1500);
+    }
+    $("#catalog-search").addEventListener("input", () => { renderProducts(); measureSearch(); });
     $("#reset-search").addEventListener("click", () => { $("#catalog-search").value = ""; setCategory("all"); });
     $("#product-modal-variants").addEventListener("change", event => { const product = products.find(item => item.id === activeModalProductId); if (product && event.target.matches("input")) syncModalVariant(product, Number(event.target.value)); });
-    $("#product-modal-query").addEventListener("click", () => { const product = products.find(item => item.id === activeModalProductId); if (!product) return; toggleQuery(product.id, modalVariantIndex); syncModalVariant(product, modalVariantIndex); });
-    $("#clear-query").addEventListener("click", () => { queryItems = []; syncQueryButtons(); renderQueryTray(); });
+    $("#product-modal-query").addEventListener("click", () => { const product = products.find(item => item.id === activeModalProductId); if (!product) return; toggleQuery(product.id, modalVariantIndex, modalQty); syncModalVariant(product, modalVariantIndex); });
+    $$("[data-qty-step]").forEach(button => button.addEventListener("click", () => setModalQty(modalQty + Number(button.dataset.qtyStep))));
+    $("#product-modal-qty").addEventListener("change", event => setModalQty(event.target.value));
+    $("#product-modal-qty").addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); setModalQty(event.target.value); } });
+    $("#product-modal-share").addEventListener("click", shareProduct);
+    $("#clear-query").addEventListener("click", () => { queryItems = []; saveQuery(); syncQueryButtons(); renderQueryTray(); });
     $("#send-query").addEventListener("click", sendQuery);
     $("#menu-toggle").addEventListener("click", () => setMenu(!$("#mobile-menu").classList.contains("is-open")));
     $$("#mobile-menu a, #mobile-menu button").forEach(element => element.addEventListener("click", () => setMenu(false)));
@@ -4020,6 +4279,8 @@ ${lines.join("\n")}
       if ($("#mobile-menu").classList.contains("is-open") && !event.target.closest(".site-header")) setMenu(false);
     });
     window.addEventListener("scroll", () => $(".site-header").classList.toggle("is-scrolled", window.scrollY > 10), { passive: true });
+    /* Si se entró con el enlace de un producto, se abre su ficha */
+    openProductFromHash();
 
   </script>
 <script>
