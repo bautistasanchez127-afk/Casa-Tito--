@@ -1,0 +1,1739 @@
+{
+ "formato": "casa-tito-catalogo",
+ "version": 0,
+ "publicado": "2026-12-04T03:31:08.468Z",
+ "productos": [
+  {
+   "id": "casa-tito-50",
+   "name": "Blanca Matt",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Presentaciones de 4, 10 y 20 L.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "427106, 427101, 426740",
+   "price": "$14.168,04 · $30.330,43 · $53.964,18",
+   "image": "images/Blancaley/ListaPrecios_p02_img09_481x481.webp",
+   "variants": [
+    {
+     "label": "4 L",
+     "price": "$14.168,04",
+     "code": "427106"
+    },
+    {
+     "label": "10 L",
+     "price": "$30.330,43",
+     "code": "427101"
+    },
+    {
+     "label": "20 L",
+     "price": "$53.964,18",
+     "code": "426740"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-48",
+   "name": "Blanca Plus",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Blanco. Presentaciones de 4, 10 y 20 L.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "429941, 429947, 429952",
+   "price": "$19.784,00 · $44.387,65 · $82.785,11",
+   "image": "images/Blancaley/ListaPrecios_p02_img05_617x464.webp",
+   "variants": [
+    {
+     "label": "4 L",
+     "price": "$19.784,00",
+     "code": "429941",
+     "image": "images/productos/429941-balde-4-l.webp"
+    },
+    {
+     "label": "10 L",
+     "price": "$44.387,65",
+     "code": "429947"
+    },
+    {
+     "label": "20 L",
+     "price": "$82.785,11",
+     "code": "429952"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-49",
+   "name": "Blanca Top Profesional",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Presentaciones de 1, 4, 10 y 20 L.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "428759, 427069, 427074, 427079",
+   "price": "$6.028,57 · $16.065,39 · $34.914,59 · $62.515,05",
+   "image": "images/Blancaley/ListaPrecios_p02_img08_659x495.webp",
+   "variants": [
+    {
+     "label": "1 L",
+     "price": "$6.028,57",
+     "code": "428759"
+    },
+    {
+     "label": "4 L",
+     "price": "$16.065,39",
+     "code": "427069",
+     "image": "images/productos/427069-balde-4-l.webp"
+    },
+    {
+     "label": "10 L",
+     "price": "$34.914,59",
+     "code": "427074"
+    },
+    {
+     "label": "20 L",
+     "price": "$62.515,05",
+     "code": "427079"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-51",
+   "name": "Nueva Obra",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Presentaciones de 4, 10 y 20 L.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "431892, 431897, 431902",
+   "price": "$12.155,70 · $25.430,47 · $46.083,35",
+   "image": "images/Blancaley/ListaPrecios_p02_img10_594x445.webp",
+   "variants": [
+    {
+     "label": "4 L",
+     "price": "$12.155,70",
+     "code": "431892",
+     "image": "images/productos/431892-balde-4-l.webp"
+    },
+    {
+     "label": "10 L",
+     "price": "$25.430,47",
+     "code": "431897"
+    },
+    {
+     "label": "20 L",
+     "price": "$46.083,35",
+     "code": "431902"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-55",
+   "name": "Fijador y sellador",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Presentaciones de 1, 4, 10 y 20 L.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "430699, 430705, 09135, 09136",
+   "price": "$5.106,08 · $16.870,06 · $27.536,10 · $53.361,36",
+   "image": "images/Blancaley/ListaPrecios_p11_img05_602x452.webp",
+   "variants": [
+    {
+     "label": "1 L",
+     "price": "$5.106,08",
+     "code": "430699"
+    },
+    {
+     "label": "4 L",
+     "price": "$16.870,06",
+     "code": "430705"
+    },
+    {
+     "label": "10 L",
+     "price": "$27.536,10",
+     "code": "09135"
+    },
+    {
+     "label": "20 L",
+     "price": "$53.361,36",
+     "code": "09136"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-56",
+   "name": "Masilla + enduido",
+   "brand": "Blancaley",
+   "category": "pinturas",
+   "description": "Presentaciones de 1, 7, 16 y 32 kg.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "428754, 427095, 427111, 427116",
+   "price": "$5.098,26 · $13.157,02 · $25.613,43 · $45.043,49",
+   "image": "images/Blancaley/ListaPrecios_p11_img07_545x409.webp",
+   "variants": [
+    {
+     "label": "1 kg",
+     "price": "$5.098,26",
+     "code": "428754"
+    },
+    {
+     "label": "7 kg",
+     "price": "$13.157,02",
+     "code": "427095"
+    },
+    {
+     "label": "16 kg",
+     "price": "$25.613,43",
+     "code": "427111"
+    },
+    {
+     "label": "32 kg",
+     "price": "$45.043,49",
+     "code": "427116"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-54",
+   "name": "Membrana de caucho",
+   "brand": "Blancaley",
+   "category": "membranas",
+   "description": "Presentaciones de 5, 13 y 26 kg.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "430710, 430715, 430720",
+   "price": "$29.940,98 · $69.501,72 · $135.443,60",
+   "image": "images/Blancaley/ListaPrecios_p08_img09_512x512.webp",
+   "variants": [
+    {
+     "label": "5 kg",
+     "price": "$29.940,98",
+     "code": "430710"
+    },
+    {
+     "label": "13 kg",
+     "price": "$69.501,72",
+     "code": "430715"
+    },
+    {
+     "label": "26 kg",
+     "price": "$135.443,60",
+     "code": "430720"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-52",
+   "name": "Membrana líquida",
+   "brand": "Blancaley",
+   "category": "membranas",
+   "description": "Presentaciones de 10 L (13 kg) y 20 L (26 kg).",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "427122, 427127",
+   "price": "$47.846,96 · $92.486,03",
+   "image": "images/Blancaley/ListaPrecios_p08_img05_722x542.webp",
+   "variants": [
+    {
+     "label": "10 L · 13 kg",
+     "price": "$47.846,96",
+     "code": "427122"
+    },
+    {
+     "label": "20 L · 26 kg",
+     "price": "$92.486,03",
+     "code": "427127"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-53",
+   "name": "Membrana poliuretánica",
+   "brand": "Blancaley",
+   "category": "membranas",
+   "description": "Presentaciones de 13 y 26 kg.",
+   "detail": "",
+   "tag": "Blancaley",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "429957, 429486",
+   "price": "$58.734,92 · $113.542,46",
+   "image": "images/Blancaley/Membrana-poliuretanica.webp",
+   "variants": [
+    {
+     "label": "13 kg",
+     "price": "$58.734,92",
+     "code": "429957"
+    },
+    {
+     "label": "26 kg",
+     "price": "$113.542,46",
+     "code": "429486"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-08",
+   "name": "10 funciones / multifunción",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aerosol de 216 y 432 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430344, 430339",
+   "price": "$6.218,50 · $9.646,72",
+   "image": "images/Penetrit/Penetrit_p02_img14_839x1145.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 216 cc",
+     "price": "$6.218,50",
+     "code": "430344"
+    },
+    {
+     "label": "Aerosol · 432 cc",
+     "price": "$9.646,72",
+     "code": "430339"
+    }
+   ]
+  },
+  {
+   "id": "stock-penetrit-aceite-moto",
+   "name": "Aceite para moto",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aceite 2T. Presentación de 100 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430275",
+   "price": "$3.593,37",
+   "image": "images/Penetrit/Penetrit_p02_img18_305x413.webp",
+   "variants": [
+    {
+     "label": "2T · 100 cc",
+     "price": "$3.593,37",
+     "code": "430275"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-19",
+   "name": "Alcohol isopropílico",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 400 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430286",
+   "price": "$9.903,72",
+   "image": "images/Penetrit/Penetrit_p02_img07_437x437.webp",
+   "variants": [
+    {
+     "label": "400 cc",
+     "price": "$9.903,72",
+     "code": "430286"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-05",
+   "name": "Cero olor",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 1 L.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432809",
+   "price": "$10.928,84",
+   "image": "images/Penetrit/Penetrit_p01_img15_217x503.webp",
+   "variants": [
+    {
+     "label": "1 L",
+     "price": "$10.928,84",
+     "code": "432809"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-06",
+   "name": "Curador para pisos",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentaciones de 1 y 5 L.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432777, 432485, 432491",
+   "price": "$7.892,47 · $35.224,32 · $35.224,32",
+   "image": "images/Penetrit/Penetrit_p01_img12_191x343.webp",
+   "variants": [
+    {
+     "label": "1 L",
+     "price": "$7.892,47",
+     "code": "432777"
+    },
+    {
+     "label": "Incoloro · 5 L",
+     "price": "$35.224,32",
+     "code": "432485"
+    },
+    {
+     "label": "Rojo · 5 L",
+     "price": "$35.224,32",
+     "code": "432491",
+     "image": "images/productos/432491-rojo-bidon-5-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-16",
+   "name": "Desengrasante",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 250 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430349",
+   "price": "$5.822,01",
+   "image": "images/Penetrit/Penetrit_p02_img16_423x423.webp",
+   "variants": [
+    {
+     "label": "250 cc",
+     "price": "$5.822,01",
+     "code": "430349"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-04",
+   "name": "Destapa cañerías Hogar",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 500 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432803",
+   "price": "$3.300,00",
+   "image": "images/productos/432803-botella-500-cm3.webp",
+   "variants": [
+    {
+     "label": "500 cc",
+     "price": "$3.300,00",
+     "code": "432803",
+     "image": "images/productos/432803-botella-500-cm3.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-29",
+   "name": "Destapa cañerías Plus X5",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Uso profesional. Botella de 500 cm³ y bidón de 5 L.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430826, 432475",
+   "price": "$4.600,00 · $28.000,00",
+   "image": "images/productos/430826-botella-500-cm3.webp",
+   "variants": [
+    {
+     "label": "Botella · 500 cm³",
+     "price": "$4.600,00",
+     "code": "430826",
+     "image": "images/productos/430826-botella-500-cm3.webp"
+    },
+    {
+     "label": "Bidón · 5 L",
+     "price": "$28.000,00",
+     "code": "432475",
+     "image": "images/productos/432475-bidon-5-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "penetrit-destapa-gel",
+   "name": "Destapa cañerías Gel",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Botella de 500 cm³ y bidón de 5 L.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432480, 432766",
+   "price": "$4.000,00 · $21.729,96",
+   "image": "images/productos/432480-botella-500-cm3.webp",
+   "variants": [
+    {
+     "label": "Botella · 500 cm³",
+     "price": "$4.000,00",
+     "code": "432480",
+     "image": "images/productos/432480-botella-500-cm3.webp"
+    },
+    {
+     "label": "Bidón · 5 L",
+     "price": "$21.729,96",
+     "code": "432766",
+     "image": "images/productos/432766-bidon-5-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "stock-penetrit-grasa-amarilla",
+   "name": "Grasa amarilla",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 100 g.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432507",
+   "price": "$3.262,35",
+   "image": "images/productos/432507-pote-100-g.webp",
+   "variants": [
+    {
+     "label": "100 g",
+     "price": "$3.262,35",
+     "code": "432507",
+     "image": "images/productos/432507-pote-100-g.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-13",
+   "name": "Grasa blanca",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aerosol de 250 g.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430328",
+   "price": "$8.781,93",
+   "image": "images/Penetrit/Penetrit_p02_img42_423x423.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 250 g",
+     "price": "$8.781,93",
+     "code": "430328"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-11",
+   "name": "Grasa de litio",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentaciones de 100 g, 250 cc, 450 g y 1 kg, y aerosol de 250 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430296, 430312, 432750, 432459, 432756",
+   "price": "$4.612,85 · $7.412,62 · $8.578,13 · $14.392,65 · $26.362,69",
+   "image": "images/productos/432459-pote-450-g.webp",
+   "variants": [
+    {
+     "label": "100 g",
+     "price": "$4.612,85",
+     "code": "430296",
+     "image": "images/productos/430296-pote-100-g.webp"
+    },
+    {
+     "label": "Aerosol · 250 cc",
+     "price": "$7.412,62",
+     "code": "430312",
+     "image": "images/Penetrit/Penetrit_p02_img17_1000x1000.webp"
+    },
+    {
+     "label": "250 cc",
+     "price": "$8.578,13",
+     "code": "432750",
+     "image": "images/productos/432750-pote-250-cc.webp"
+    },
+    {
+     "label": "450 g",
+     "price": "$14.392,65",
+     "code": "432459",
+     "image": "images/productos/432459-pote-450-g.webp"
+    },
+    {
+     "label": "1 kg",
+     "price": "$26.362,69",
+     "code": "432756",
+     "image": "images/productos/432756-pote-1-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-14",
+   "name": "Grasa grafitada",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentaciones de 100, 250 y 450 g, y 1 kg.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432676, 432671, 430307, 432454",
+   "price": "$3.893,30 · $7.156,54 · $12.207,57 · $22.349,86",
+   "image": "images/productos/430307-pote-450-g.webp",
+   "variants": [
+    {
+     "label": "100 g",
+     "price": "$3.893,30",
+     "code": "432676",
+     "image": "images/productos/432676-pote-100-g.webp"
+    },
+    {
+     "label": "250 g",
+     "price": "$7.156,54",
+     "code": "432671",
+     "image": "images/productos/432671-pote-250-g.webp"
+    },
+    {
+     "label": "450 g",
+     "price": "$12.207,57",
+     "code": "430307",
+     "image": "images/productos/430307-pote-450-g.webp"
+    },
+    {
+     "label": "1 kg",
+     "price": "$22.349,86",
+     "code": "432454",
+     "image": "images/productos/432454-pote-1-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-15",
+   "name": "Grasa para rodamientos",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentaciones de 100, 250 y 450 g, y 1 kg.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430302, 432464, 430323, 430318",
+   "price": "$5.083,09 · $9.725,09 · $15.498,92 · $27.440,37",
+   "image": "images/productos/430323-pote-450-g.webp",
+   "variants": [
+    {
+     "label": "100 g",
+     "price": "$5.083,09",
+     "code": "430302",
+     "image": "images/productos/430302-pote-100-g.webp"
+    },
+    {
+     "label": "250 g",
+     "price": "$9.725,09",
+     "code": "432464",
+     "image": "images/productos/432464-pote-250-g.webp"
+    },
+    {
+     "label": "450 g",
+     "price": "$15.498,92",
+     "code": "430323",
+     "image": "images/productos/430323-pote-450-g.webp"
+    },
+    {
+     "label": "1 kg",
+     "price": "$27.440,37",
+     "code": "430318",
+     "image": "images/productos/430318-pote-1-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-24",
+   "name": "Lava parabrisas concentrado",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 500 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431770",
+   "price": "$8.553,84",
+   "image": "images/Penetrit/Penetrit_p02_img35_174x470.webp",
+   "variants": [
+    {
+     "label": "500 cc",
+     "price": "$8.553,84",
+     "code": "431770"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-03",
+   "name": "Limpia horno y parrillas",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 500 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432772",
+   "price": "$8.507,36",
+   "image": "images/Penetrit/Penetrit_p01_img20_164x345.webp",
+   "variants": [
+    {
+     "label": "500 cc",
+     "price": "$8.507,36",
+     "code": "432772"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-07",
+   "name": "Limpia metales",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 250 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432814",
+   "price": "$6.000,15",
+   "image": "images/Penetrit/Penetrit_p01_img18_143x369.webp",
+   "variants": [
+    {
+     "label": "250 cc",
+     "price": "$6.000,15",
+     "code": "432814"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-30",
+   "name": "Limpia restos materiales",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 1 L.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430360",
+   "price": "$5.472,68",
+   "image": "images/Penetrit/Penetrit_p02_img38_195x351.webp",
+   "variants": [
+    {
+     "label": "1 L",
+     "price": "$5.472,68",
+     "code": "430360"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-20",
+   "name": "Lubricante con PTFE",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aerosol de 250 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431749",
+   "price": "$8.495,84",
+   "image": "images/Penetrit/Penetrit_p02_img08_425x425.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 250 cc",
+     "price": "$8.495,84",
+     "code": "431749"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-22",
+   "name": "Lubricante para armas",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Botella de 100 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "432501",
+   "price": "$4.268,42",
+   "image": "images/Penetrit/Penetrit_p02_img15_290x290.webp",
+   "variants": [
+    {
+     "label": "Botella · 100 cc",
+     "price": "$4.268,42",
+     "code": "432501"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-21",
+   "name": "Lubricante seco",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aerosol de 250 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431754",
+   "price": "$12.757,41",
+   "image": "images/Penetrit/Penetrit_p02_img09_429x429.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 250 cc",
+     "price": "$12.757,41",
+     "code": "431754"
+    }
+   ]
+  },
+  {
+   "id": "stock-penetrit-textil",
+   "name": "Lubricante textil",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 100 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430334",
+   "price": "$2.945,97",
+   "image": "images/Penetrit/Penetrit_p01_img10_434x434.webp",
+   "variants": [
+    {
+     "label": "100 cc",
+     "price": "$2.945,97",
+     "code": "430334"
+    }
+   ]
+  },
+  {
+   "id": "stock-penetrit-polish",
+   "name": "Polish",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 500 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "sparkle",
+   "sku": "430281",
+   "price": "$6.895,60",
+   "image": "images/Penetrit/Penetrit_p02_img34_567x567.webp",
+   "variants": [
+    {
+     "label": "500 cc",
+     "price": "$6.895,60",
+     "code": "430281"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-25",
+   "name": "Revitalizador carbón negro",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Presentación de 500 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431765",
+   "price": "$5.955,80",
+   "image": "images/Penetrit/Penetrit_p02_img31_132x354.webp",
+   "variants": [
+    {
+     "label": "500 cc",
+     "price": "$5.955,80",
+     "code": "431765"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-23",
+   "name": "Shampoo para autos",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431738",
+   "price": "$6.413,94",
+   "image": "images/Penetrit/Penetrit_p02_img32_429x429.webp",
+   "variants": [
+    {
+     "label": "Presentación única",
+     "price": "$6.413,94",
+     "code": "431738"
+    }
+   ]
+  },
+  {
+   "id": "casa-tito-26",
+   "name": "Silicona",
+   "brand": "Penetrit",
+   "category": "hogar",
+   "description": "Aerosol de 440 cc.",
+   "detail": "",
+   "tag": "Penetrit",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "430291",
+   "price": "$7.531,37",
+   "image": "images/Penetrit/Penetrit_p02_img26_421x421.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 440 cc",
+     "price": "$7.531,37",
+     "code": "430291"
+    }
+   ]
+  },
+  {
+   "id": "murella-enduido-plastico",
+   "name": "Enduido plástico",
+   "brand": "Murella",
+   "category": "pinturas",
+   "description": "Interior y exterior. Balde de 4 kg y balde grande de 10 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "103393, 426783",
+   "price": "$12.000,00 · $16.000,00",
+   "image": "images/productos/103393-balde-4-kg.webp",
+   "variants": [
+    {
+     "label": "Balde · 4 kg",
+     "price": "$12.000,00",
+     "code": "103393",
+     "image": "images/productos/103393-balde-4-kg.webp"
+    },
+    {
+     "label": "Balde grande · 10 L",
+     "price": "$16.000,00",
+     "code": "426783",
+     "image": "images/productos/426783-balde-grande-10-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "murella-barniz-doble-filtro-uv",
+   "name": "Barniz doble filtro UV",
+   "brand": "Murella",
+   "category": "pinturas",
+   "description": "Latas de 1/4, 1/2 y 1 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "426788, 425670, 103576",
+   "price": "$4.500,00 · $6.500,00 · $10.700,00",
+   "image": "images/productos/103576-lata-1-l.webp",
+   "variants": [
+    {
+     "label": "Lata · 1/4 L",
+     "price": "$4.500,00",
+     "code": "426788",
+     "image": "images/productos/426788-lata-1-4-l.webp"
+    },
+    {
+     "label": "Lata · 1/2 L",
+     "price": "$6.500,00",
+     "code": "425670",
+     "image": "images/productos/425670-lata-1-2-l.webp"
+    },
+    {
+     "label": "Lata · 1 L",
+     "price": "$10.700,00",
+     "code": "103576",
+     "image": "images/productos/103576-lata-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "murella-laca-standard",
+   "name": "Laca standard alto brillo",
+   "brand": "Murella",
+   "category": "pinturas",
+   "description": "Lata de 1 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "104732",
+   "price": "$10.000,00",
+   "image": "images/productos/104732-lata-1-l.webp",
+   "variants": [
+    {
+     "label": "Lata · 1 L",
+     "price": "$10.000,00",
+     "code": "104732",
+     "image": "images/productos/104732-lata-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "cm-laca-alto-brillo",
+   "name": "Laca alto brillo",
+   "brand": "CM",
+   "category": "pinturas",
+   "description": "Lata de 500 cc.",
+   "detail": "",
+   "tag": "CM",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "",
+   "price": "$6.500,00",
+   "image": "images/productos/laca-cm-lata-500-cc.webp",
+   "variants": [
+    {
+     "label": "Lata · 500 cc",
+     "price": "$6.500,00",
+     "code": "",
+     "image": "images/productos/laca-cm-lata-500-cc.webp"
+    }
+   ]
+  },
+  {
+   "id": "murella-removedor-gel",
+   "name": "Removedor en gel",
+   "brand": "Murella",
+   "category": "pinturas",
+   "description": "Lata de 1 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "428563",
+   "price": "$13.000,00",
+   "image": "images/productos/428563-lata-1-l.webp",
+   "variants": [
+    {
+     "label": "Lata · 1 L",
+     "price": "$13.000,00",
+     "code": "428563",
+     "image": "images/productos/428563-lata-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "aero-facil-remueve",
+   "name": "Remueve Fácil",
+   "brand": "Aero Fácil",
+   "category": "pinturas",
+   "description": "Removedor en gel en aerosol de 420 cm³.",
+   "detail": "",
+   "tag": "Aero Fácil",
+   "art": "blue",
+   "icon": "paint",
+   "sku": "429809",
+   "price": "$16.000,00",
+   "image": "images/productos/429809-aerosol-420-cm3.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 420 cm³",
+     "price": "$16.000,00",
+     "code": "429809",
+     "image": "images/productos/429809-aerosol-420-cm3.webp"
+    }
+   ]
+  },
+  {
+   "id": "murella-membrana-poliuretanica",
+   "name": "Membrana poliuretánica",
+   "brand": "Murella",
+   "category": "membranas",
+   "description": "Balde de 4 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "103519",
+   "price": "$25.000,00",
+   "image": "images/productos/103519-balde-4-l.webp",
+   "variants": [
+    {
+     "label": "Balde · 4 L",
+     "price": "$25.000,00",
+     "code": "103519",
+     "image": "images/productos/103519-balde-4-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "murella-impermeabilizante-ladrillos-tejas",
+   "name": "Impermeabilizante para ladrillos y tejas",
+   "brand": "Murella",
+   "category": "membranas",
+   "description": "Con filtro UV. Balde de 4 L.",
+   "detail": "",
+   "tag": "Murella",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "428918",
+   "price": "$18.000,00",
+   "image": "images/productos/428918-balde-4-l.webp",
+   "variants": [
+    {
+     "label": "Balde · 4 L",
+     "price": "$18.000,00",
+     "code": "428918",
+     "image": "images/productos/428918-balde-4-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "emapi-maca-p",
+   "name": "Macá P",
+   "brand": "Emapi",
+   "category": "membranas",
+   "description": "Pintura asfáltica especial. Latas de 1 y 4 L.",
+   "detail": "",
+   "tag": "Emapi",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "421260, 422596",
+   "price": "$8.500,00 · $24.000,00",
+   "image": "images/productos/422596-lata-4-l.webp",
+   "variants": [
+    {
+     "label": "Lata · 1 L",
+     "price": "$8.500,00",
+     "code": "421260",
+     "image": "images/productos/421260-lata-1-l.webp"
+    },
+    {
+     "label": "Lata · 4 L",
+     "price": "$24.000,00",
+     "code": "422596",
+     "image": "images/productos/422596-lata-4-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "sinteplast-pintura-asfaltica",
+   "name": "Pintura asfáltica",
+   "brand": "Sinteplast",
+   "category": "membranas",
+   "description": "Latas de 1 y 4 L.",
+   "detail": "",
+   "tag": "Sinteplast",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "432231, 432411",
+   "price": "$7.800,00 · $23.000,00",
+   "image": "images/productos/432411-lata-4-l.webp",
+   "variants": [
+    {
+     "label": "Lata · 1 L",
+     "price": "$7.800,00",
+     "code": "432231",
+     "image": "images/productos/432231-lata-1-l.webp"
+    },
+    {
+     "label": "Lata · 4 L",
+     "price": "$23.000,00",
+     "code": "432411",
+     "image": "images/productos/432411-lata-4-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "aero-facil-membrana-aerosol",
+   "name": "Membrana Aero Fácil",
+   "brand": "Aero Fácil",
+   "category": "membranas",
+   "description": "Caucho líquido en aerosol de 420 cm³: transparente, blanca, roja teja, negra y gris.",
+   "detail": "",
+   "tag": "Aero Fácil",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "427408, 427408, 427408, 427408, 427408",
+   "price": "$15.000,00 · $15.000,00 · $15.000,00 · $15.000,00 · $15.000,00",
+   "image": "images/productos/427408-420-cm3-transparente.webp",
+   "variants": [
+    {
+     "label": "Transparente · 420 cm³",
+     "price": "$15.000,00",
+     "code": "427408",
+     "image": "images/productos/427408-420-cm3-transparente.webp"
+    },
+    {
+     "label": "Blanca · 420 cm³",
+     "price": "$15.000,00",
+     "code": "427408",
+     "image": "images/productos/427408-420-cm3-blanca.webp"
+    },
+    {
+     "label": "Roja teja · 420 cm³",
+     "price": "$15.000,00",
+     "code": "427408",
+     "image": "images/productos/427408-420-cm3-roja-teja.webp"
+    },
+    {
+     "label": "Negra · 420 cm³",
+     "price": "$15.000,00",
+     "code": "427408",
+     "image": "images/productos/427408-420-cm3-negra.webp"
+    },
+    {
+     "label": "Gris · 420 cm³",
+     "price": "$15.000,00",
+     "code": "427408",
+     "image": "images/productos/427408-420-cm3-gris.webp"
+    }
+   ]
+  },
+  {
+   "id": "aero-facil-membrana-gel",
+   "name": "Membrana Fácil Gel",
+   "brand": "Aero Fácil",
+   "category": "membranas",
+   "description": "Sellador base caucho, transparente. Latas de 250 ml y 4 L.",
+   "detail": "",
+   "tag": "Aero Fácil",
+   "art": "blue",
+   "icon": "roof",
+   "sku": "430498, 430503",
+   "price": "$10.000,00 · $73.500,00",
+   "image": "images/productos/430498-lata-250-ml.webp",
+   "variants": [
+    {
+     "label": "Lata · 250 ml",
+     "price": "$10.000,00",
+     "code": "430498",
+     "image": "images/productos/430498-lata-250-ml.webp"
+    },
+    {
+     "label": "Lata · 4 L",
+     "price": "$73.500,00",
+     "code": "430503",
+     "image": "images/productos/430503-lata-4-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "ism-espuma-poliuretano",
+   "name": "Espuma de poliuretano",
+   "brand": "ISM",
+   "category": "construccion",
+   "description": "Aerosol de 300, 500 y 750 ml.",
+   "detail": "",
+   "tag": "ISM",
+   "art": "blue",
+   "icon": "bricks",
+   "sku": "427954, 425728, 427604",
+   "price": "$7.500,00 · $9.500,00 · $17.500,00",
+   "image": "images/productos/425728-aerosol-500-ml.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 300 ml",
+     "price": "$7.500,00",
+     "code": "427954",
+     "image": "images/productos/427954-aerosol-300-ml.webp"
+    },
+    {
+     "label": "Aerosol · 500 ml",
+     "price": "$9.500,00",
+     "code": "425728",
+     "image": "images/productos/425728-aerosol-500-ml.webp"
+    },
+    {
+     "label": "Aerosol · 750 ml",
+     "price": "$17.500,00",
+     "code": "427604",
+     "image": "images/productos/427604-aerosol-750-ml.webp"
+    }
+   ]
+  },
+  {
+   "id": "weber-ceresita",
+   "name": "Ceresita",
+   "brand": "Weber",
+   "category": "construccion",
+   "description": "Hidrófugo en pasta. Pote de 1 kg.",
+   "detail": "",
+   "tag": "Weber",
+   "art": "blue",
+   "icon": "bricks",
+   "sku": "102880",
+   "price": "$8.000,00",
+   "image": "images/productos/102880-pote-1-kg.webp",
+   "variants": [
+    {
+     "label": "Pote · 1 kg",
+     "price": "$8.000,00",
+     "code": "102880",
+     "image": "images/productos/102880-pote-1-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "sinteplast-potenciador-latex",
+   "name": "Potenciador Látex",
+   "brand": "Sinteplast",
+   "category": "construccion",
+   "description": "Reforzador de morteros. Bidones de 1 y 5 kg.",
+   "detail": "",
+   "tag": "Sinteplast",
+   "art": "blue",
+   "icon": "bricks",
+   "sku": "432268, 432273",
+   "price": "$13.300,21 · $66.161,49",
+   "image": "images/productos/432273-bidon-5-kg.webp",
+   "variants": [
+    {
+     "label": "Bidón · 1 kg",
+     "price": "$13.300,21",
+     "code": "432268",
+     "image": "images/productos/432268-bidon-1-kg.webp"
+    },
+    {
+     "label": "Bidón · 5 kg",
+     "price": "$66.161,49",
+     "code": "432273",
+     "image": "images/productos/432273-bidon-5-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "merclin-destapa-canerias",
+   "name": "Destapa cañerías concentrado",
+   "brand": "Merclin",
+   "category": "hogar",
+   "description": "Botella de 500 ml.",
+   "detail": "",
+   "tag": "Merclin",
+   "art": "blue",
+   "icon": "home",
+   "sku": "105289",
+   "price": "$3.108,44",
+   "image": "images/productos/105289-botella-500-ml.webp",
+   "variants": [
+    {
+     "label": "Botella · 500 ml",
+     "price": "$3.108,44",
+     "code": "105289",
+     "image": "images/productos/105289-botella-500-ml.webp"
+    }
+   ]
+  },
+  {
+   "id": "merclin-limpia-metales",
+   "name": "Limpia metales",
+   "brand": "Merclin",
+   "category": "hogar",
+   "description": "Botella de 230 ml.",
+   "detail": "",
+   "tag": "Merclin",
+   "art": "blue",
+   "icon": "home",
+   "sku": "103952",
+   "price": "$4.600,00",
+   "image": "images/productos/103952-botella-230-ml.webp",
+   "variants": [
+    {
+     "label": "Botella · 230 ml",
+     "price": "$4.600,00",
+     "code": "103952",
+     "image": "images/productos/103952-botella-230-ml.webp"
+    }
+   ]
+  },
+  {
+   "id": "aero-facil-pega",
+   "name": "Pega Fácil",
+   "brand": "Aero Fácil",
+   "category": "hogar",
+   "description": "Pegamento multiuso en aerosol de 400 cm³.",
+   "detail": "",
+   "tag": "Aero Fácil",
+   "art": "blue",
+   "icon": "home",
+   "sku": "429814",
+   "price": "$15.600,00",
+   "image": "images/productos/429814-aerosol-400-cm3.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 400 cm³",
+     "price": "$15.600,00",
+     "code": "429814",
+     "image": "images/productos/429814-aerosol-400-cm3.webp"
+    }
+   ]
+  },
+  {
+   "id": "k78-limpia-tapizados",
+   "name": "Limpia tapizados Upholstery Cleaner",
+   "brand": "K78",
+   "category": "hogar",
+   "description": "Gatillo de 600 ml.",
+   "detail": "",
+   "tag": "K78",
+   "art": "blue",
+   "icon": "home",
+   "sku": "78916",
+   "price": "$10.108,12",
+   "image": "images/productos/78916-gatillo-600-ml.webp",
+   "variants": [
+    {
+     "label": "Gatillo · 600 ml",
+     "price": "$10.108,12",
+     "code": "78916",
+     "image": "images/productos/78916-gatillo-600-ml.webp"
+    }
+   ]
+  },
+  {
+   "id": "k78-cera-carnauba",
+   "name": "Cera carnauba Quick Wax",
+   "brand": "K78",
+   "category": "hogar",
+   "description": "Con gatillo.",
+   "detail": "",
+   "tag": "K78",
+   "art": "blue",
+   "icon": "home",
+   "sku": "78920",
+   "price": "$10.000,00",
+   "image": "images/productos/78920-gatillo.webp",
+   "variants": [
+    {
+     "label": "Gatillo",
+     "price": "$10.000,00",
+     "code": "78920",
+     "image": "images/productos/78920-gatillo.webp"
+    }
+   ]
+  },
+  {
+   "id": "cerroclor-cloro-granulado",
+   "name": "Cloro granulado",
+   "brand": "Cerroclor",
+   "category": "hogar",
+   "description": "Cerro Clor, disolución instantánea. Pote de 1 kg.",
+   "detail": "",
+   "tag": "Cerroclor",
+   "art": "blue",
+   "icon": "home",
+   "sku": "102059",
+   "price": "$9.555,89",
+   "image": "images/productos/102059-pote-1-kg.webp",
+   "variants": [
+    {
+     "label": "Pote · 1 kg",
+     "price": "$9.555,89",
+     "code": "102059",
+     "image": "images/productos/102059-pote-1-kg.webp"
+    }
+   ]
+  },
+  {
+   "id": "cerroclor-alguicida-max-premium",
+   "name": "Alguicida Max Premium",
+   "brand": "Cerroclor",
+   "category": "hogar",
+   "description": "Para piletas. Botella de 1 L.",
+   "detail": "",
+   "tag": "Cerroclor",
+   "art": "blue",
+   "icon": "home",
+   "sku": "429517",
+   "price": "$23.693,87",
+   "image": "images/productos/429517-botella-1-l.webp",
+   "variants": [
+    {
+     "label": "Botella · 1 L",
+     "price": "$23.693,87",
+     "code": "429517",
+     "image": "images/productos/429517-botella-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "cerroclor-clarificador-max-premium",
+   "name": "Clarificador Max Premium",
+   "brand": "Cerroclor",
+   "category": "hogar",
+   "description": "Para piletas. Botella de 1 L.",
+   "detail": "",
+   "tag": "Cerroclor",
+   "art": "blue",
+   "icon": "home",
+   "sku": "429512",
+   "price": "$9.166,33",
+   "image": "images/productos/429512-botella-1-l.webp",
+   "variants": [
+    {
+     "label": "Botella · 1 L",
+     "price": "$9.166,33",
+     "code": "429512",
+     "image": "images/productos/429512-botella-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "cerroclor-floculante-clarificador",
+   "name": "Floculante clarificador",
+   "brand": "Cerroclor",
+   "category": "hogar",
+   "description": "Para piletas. Botella de 1 L.",
+   "detail": "",
+   "tag": "Cerroclor",
+   "art": "blue",
+   "icon": "home",
+   "sku": "80042",
+   "price": "$5.579,10",
+   "image": "images/productos/80042-botella-1-l.webp",
+   "variants": [
+    {
+     "label": "Botella · 1 L",
+     "price": "$5.579,10",
+     "code": "80042",
+     "image": "images/productos/80042-botella-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "cerroclor-alguicida-bactericida",
+   "name": "Alguicida bactericida",
+   "brand": "Cerroclor",
+   "category": "hogar",
+   "description": "Para piletas. Botella de 1 L.",
+   "detail": "",
+   "tag": "Cerroclor",
+   "art": "blue",
+   "icon": "home",
+   "sku": "80035",
+   "price": "$5.833,66",
+   "image": "images/productos/80035-botella-1-l.webp",
+   "variants": [
+    {
+     "label": "Botella · 1 L",
+     "price": "$5.833,66",
+     "code": "80035",
+     "image": "images/productos/80035-botella-1-l.webp"
+    }
+   ]
+  },
+  {
+   "id": "pileta-boya-dosificadora",
+   "name": "Boya dosificadora de cloro",
+   "brand": "",
+   "category": "hogar",
+   "description": "Para pileta. Por unidad.",
+   "detail": "",
+   "tag": "Piletas",
+   "art": "blue",
+   "icon": "home",
+   "sku": "102079",
+   "price": "$6.000,00",
+   "image": "images/productos/102079-unidad.webp",
+   "variants": [
+    {
+     "label": "Unidad",
+     "price": "$6.000,00",
+     "code": "102079",
+     "image": "images/productos/102079-unidad.webp"
+    }
+   ]
+  },
+  {
+   "id": "pileta-limpiafondo-8-ruedas",
+   "name": "Limpiafondo para pileta",
+   "brand": "",
+   "category": "hogar",
+   "description": "Con 8 ruedas. Por unidad.",
+   "detail": "",
+   "tag": "Piletas",
+   "art": "blue",
+   "icon": "home",
+   "sku": "426295",
+   "price": "$23.000,00",
+   "image": "images/productos/426295-unidad.webp",
+   "variants": [
+    {
+     "label": "Unidad",
+     "price": "$23.000,00",
+     "code": "426295",
+     "image": "images/productos/426295-unidad.webp"
+    }
+   ]
+  },
+  {
+   "id": "manchester-mirex-f",
+   "name": "Mirex-F",
+   "brand": "Manchester",
+   "category": "hogar",
+   "description": "Cebo granulado hormiguicida. Bolsa de 250 g.",
+   "detail": "",
+   "tag": "Manchester",
+   "art": "blue",
+   "icon": "home",
+   "sku": "423094",
+   "price": "$7.000,00",
+   "image": "images/productos/423094-bolsa-250-g.webp",
+   "variants": [
+    {
+     "label": "Bolsa · 250 g",
+     "price": "$7.000,00",
+     "code": "423094",
+     "image": "images/productos/423094-bolsa-250-g.webp"
+    }
+   ]
+  },
+  {
+   "id": "hormikill-polvo",
+   "name": "Hormikill",
+   "brand": "Hormikill",
+   "category": "hogar",
+   "description": "Insecticida hormiguicida en polvo para espolvorear. Envase de 250 g.",
+   "detail": "",
+   "tag": "Hormikill",
+   "art": "blue",
+   "icon": "home",
+   "sku": "",
+   "price": "$6.000,00",
+   "image": "images/productos/hormikill-envase-250-g.webp",
+   "variants": [
+    {
+     "label": "Envase · 250 g",
+     "price": "$6.000,00",
+     "code": "",
+     "image": "images/productos/hormikill-envase-250-g.webp"
+    }
+   ]
+  },
+  {
+   "id": "geltek-fogger",
+   "name": "Geltek Fogger",
+   "brand": "Geltek",
+   "category": "hogar",
+   "description": "Insecticida en aerosol nebulizador de 426 ml.",
+   "detail": "",
+   "tag": "Geltek",
+   "art": "blue",
+   "icon": "home",
+   "sku": "421339",
+   "price": "$10.000,00",
+   "image": "images/productos/421339-aerosol-426-ml.webp",
+   "variants": [
+    {
+     "label": "Aerosol · 426 ml",
+     "price": "$10.000,00",
+     "code": "421339",
+     "image": "images/productos/421339-aerosol-426-ml.webp"
+    }
+   ]
+  },
+  {
+   "id": "kovea-cartucho-gas",
+   "name": "Cartucho de gas butano",
+   "brand": "Kovea",
+   "category": "hogar",
+   "description": "Cartucho de 227 g.",
+   "detail": "",
+   "tag": "Kovea",
+   "art": "blue",
+   "icon": "home",
+   "sku": "21322",
+   "price": "$4.500,00",
+   "image": "images/productos/21322-cartucho-227-g.webp",
+   "variants": [
+    {
+     "label": "Cartucho · 227 g",
+     "price": "$4.500,00",
+     "code": "21322",
+     "image": "images/productos/21322-cartucho-227-g.webp"
+    }
+   ]
+  },
+  {
+   "id": "hunter-kit-parche",
+   "name": "Kit parche de fibra de vidrio",
+   "brand": "Hunter",
+   "category": "mantenimiento",
+   "description": "Fibra de vidrio y resina poliéster. Caja de 250 cm³; incluye lijas.",
+   "detail": "",
+   "tag": "Hunter",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "431717",
+   "price": "$14.115,03",
+   "image": "images/productos/431717-caja-250-cm3.webp",
+   "variants": [
+    {
+     "label": "Caja · 250 cm³",
+     "price": "$14.115,03",
+     "code": "431717",
+     "image": "images/productos/431717-caja-250-cm3.webp"
+    }
+   ]
+  },
+  {
+   "id": "agro-garden-aceite-2t",
+   "name": "Aceite 2T",
+   "brand": "Agro & Garden",
+   "category": "mantenimiento",
+   "description": "Para motores de 2 tiempos.",
+   "detail": "",
+   "tag": "Agro & Garden",
+   "art": "blue",
+   "icon": "wrench",
+   "sku": "79262",
+   "price": "$4.500,00",
+   "image": "images/productos/79262-botella.webp",
+   "variants": [
+    {
+     "label": "Botella",
+     "price": "$4.500,00",
+     "code": "79262",
+     "image": "images/productos/79262-botella.webp"
+    }
+   ]
+  }
+ ]
+}

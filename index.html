@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Seguridad: qué puede cargar la página y desde dónde. GitHub Pages no deja poner cabeceras, por eso va acá.
+       Si se suma un servicio externo (por ejemplo, la base del carrito de envíos), hay que agregar su dominio
+       en la línea que corresponda (connect-src para datos) o el navegador lo va a bloquear. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js https://www.googletagmanager.com; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.ar; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.ar; frame-src https://maps.google.com https://www.google.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- La casa 3D carga three.js dentro de un Web Worker (ver «casa3d-escena»): no ocupa el hilo de la página -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <meta name="theme-color" content="#102947">
@@ -3823,11 +3828,15 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
     const PRODUCT_HASH = "#producto/";
     const slugify = value => plain(value).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     const productSlugs = new Map();
-    products.forEach(product => {
-      let slug = slugify(`${product.name} ${product.brand}`) || product.id;
-      if ([...productSlugs.values()].includes(slug)) slug = `${slug}-${product.id}`;
-      productSlugs.set(product.id, slug);
-    });
+    function buildProductSlugs() {
+      productSlugs.clear();
+      products.forEach(product => {
+        let slug = slugify(`${product.name} ${product.brand}`) || product.id;
+        if ([...productSlugs.values()].includes(slug)) slug = `${slug}-${product.id}`;
+        productSlugs.set(product.id, slug);
+      });
+    }
+    buildProductSlugs();
     function productFromHash() {
       if (!location.hash.startsWith(PRODUCT_HASH)) return null;
       let slug = location.hash.slice(PRODUCT_HASH.length).split(/[/?&]/)[0];
@@ -3999,7 +4008,7 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
         if (wasOpen) history.replaceState({ ctProducto: product.id }, "", hash);
         else { history.pushState({ ctProducto: product.id }, "", hash); productStatePushed = true; }
       }
-      window.ctMedir("ver_producto", { producto: product.name, origen: options.origin || originOf(trigger) });
+      if (!options.refresh) window.ctMedir("ver_producto", { producto: product.name, origen: options.origin || originOf(trigger) });
     }
 
     let openedFromLink = false;
@@ -4081,8 +4090,10 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
       image.outerHTML = icon(product?.icon || "paint");
     }, true);
 
-    function renderProductRails() {
+    /* Destacados: los primeros 5 del catálogo. Se pueden volver a armar si llega el catálogo publicado. */
+    function fillProductRail() {
       const track = $("#offers-track");
+      $$(".rail-product", track).forEach(card => card.remove());
       track.insertAdjacentHTML("beforeend", products.slice(0, 5).map((product, index) => {
         const price = productCardPrice(product);
         return `
@@ -4091,6 +4102,10 @@ button.ct-marquee__tile { position: relative; margin: 0; border: 0; color: inher
           <div class="feature-card__body"><span class="feature-card__tag">${categoryMap[product.category].name}</span><h3 class="feature-card__name">${product.name}</h3><p class="feature-card__desc">${product.description}</p><div class="feature-card__price">${price.from ? "<small>Desde</small>" : ""}<strong>${price.value}</strong></div>${queryButtonMarkup(product)}</div>
         </article>`;
       }).join(""));
+    }
+    function renderProductRails() {
+      fillProductRail();
+      const track = $("#offers-track");
       const railSection = $('[data-product-rail="offers"]');
       const move = direction => {
         const card = $(".rail-product", track);
@@ -4283,6 +4298,73 @@ ${lines.join("\n")}
     openProductFromHash();
 
   </script>
+<script>
+/*
+  CASA TITO — Catálogo publicado desde el Panel de Catálogo
+  · La lista `products` de arriba es la de respaldo. Al cargar, la web busca catalogo/catalogo.json
+    (lo escribe el panel solo cuando alguien confirma «Publicar») y, si es válido, muestra ese catálogo.
+  · Si el archivo no está, no carga o no pasa los controles, la web sigue igual, con la lista de arriba.
+  · Los borradores del panel nunca llegan acá.
+*/
+(function () {
+  "use strict";
+  var FOTO = /^(images|catalogo\/fotos)\/[A-Za-z0-9._\/-]+\.(webp|jpg|jpeg|png)$/;
+  var marcar = function (estado) { document.documentElement.setAttribute("data-catalogo", estado); };
+  function texto(valor, requerido) {
+    if (valor === undefined || valor === null || valor === "") return !requerido;
+    return typeof valor === "string" && valor.length <= 1000 && !/[<>]/.test(valor);
+  }
+  function valido(datos) {
+    if (!datos || datos.formato !== "casa-tito-catalogo" || !Array.isArray(datos.productos) || !datos.productos.length || datos.productos.length > 5000) return false;
+    var ids = Object.create(null);
+    return datos.productos.every(function (p) {
+      if (!p || !texto(p.id, true) || ids[p.id] || !texto(p.name, true) || !categoryMap[p.category]) return false;
+      ids[p.id] = true;
+      var campos = [p.brand, p.description, p.detail, p.tag, p.sku, p.price, p.art, p.icon];
+      if (!campos.every(function (v) { return texto(v, false); })) return false;
+      if (p.image && !FOTO.test(p.image)) return false;
+      return Array.isArray(p.variants) && p.variants.length > 0 && p.variants.every(function (v) {
+        return v && texto(v.label, true) && texto(v.price, false) && texto(v.code, false) && (!v.image || FOTO.test(v.image));
+      });
+    });
+  }
+  function mostrar(lista) {
+    products.splice(0, products.length, ...lista);
+    buildProductSlugs();
+    loadQuery();
+    renderCategories();
+    observeReveals();
+    renderProducts();
+    fillProductRail();
+    renderQueryTray();
+  }
+  function aplicar(datos) {
+    var respaldo = products.slice();
+    try {
+      mostrar(datos.productos);
+    } catch (error) {
+      try { mostrar(respaldo); } catch (otro) { /* queda lo que alcanzó a mostrarse */ }
+      marcar("respaldo-error");
+      return;
+    }
+    if (activeModalProductId) {
+      if (products.some(function (p) { return p.id === activeModalProductId; })) openProductDetail(activeModalProductId, lastModalTrigger, { fromHistory: true, refresh: true });
+      else closeProductDetail();
+    } else if (location.hash.indexOf(PRODUCT_HASH) === 0) {
+      openProductFromHash();
+    }
+    marcar("publicado-" + datos.version);
+  }
+  if (location.protocol === "file:") { marcar("respaldo"); return; }
+  fetch("catalogo/catalogo.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function (respuesta) { return respuesta.ok ? respuesta.json() : null; })
+    .then(function (datos) {
+      if (!valido(datos)) { marcar("respaldo"); return; }
+      aplicar(datos);
+    })
+    .catch(function () { marcar("respaldo"); });
+})();
+</script>
 <script>
 /*
   CASA TITO — Inicio: fondo tipo diagrama (canvas, sin librerías)
