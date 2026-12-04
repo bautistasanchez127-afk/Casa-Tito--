@@ -12,4 +12,8 @@ Contacto: WhatsApp 351 753-5587 · casatito.sas@gmail.com
 Local: Av. Fuerza Aérea Argentina 3118, Córdoba · lunes a sábado de 8 a 19 h; domingo cerrado.
 Antes de «Te ayudamos», «Dónde nos encontramos» muestra el mapa de Google de la ficha; se carga recién cuando el visitante llega a esa parte.
 
+Los productos, precios y fotos se publican desde el Panel de Catálogo de Casa Tito en catalogo/catalogo.json (y las fotos nuevas en catalogo/fotos). Si ese archivo falta o no se puede leer, la página muestra la lista que trae adentro.
+
+Seguridad: la página declara qué puede cargar y desde dónde (Content-Security-Policy), no pasa la dirección completa a otros sitios y publica en .well-known/security.txt el contacto para avisar un problema de seguridad.
+
 Los precios, códigos y presentaciones son los del catálogo vigente; confirmar disponibilidad y precio vigente por WhatsApp.
