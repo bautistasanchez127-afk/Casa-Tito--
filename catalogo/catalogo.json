@@ -1,7 +1,7 @@
 {
  "formato": "casa-tito-catalogo",
- "version": 0,
- "publicado": "2026-12-04T03:31:08.468Z",
+ "version": 1,
+ "publicado": "2026-12-09T22:02:43.564Z",
  "productos": [
   {
    "id": "casa-tito-50",
@@ -1732,6 +1732,32 @@
      "price": "$4.500,00",
      "code": "79262",
      "image": "images/productos/79262-botella.webp"
+    }
+   ]
+  },
+  {
+   "id": "ct-poxipol-akapol",
+   "name": "Poxipol",
+   "brand": "Akapol",
+   "category": "hogar",
+   "description": "POXIPOL es un adhesivo epoxi de dos componentes (mezcla 1:1 de partes A y B) tipo \"soldadura plástica\", muy usado para arreglos de alta resistencia en el hogar, el taller y el automotor. Se aplica como pasta sin escurrir en superficies verticales y endurece en unos 10 minutos, alcanzando su resistencia máxima a las 24 horas.",
+   "detail": "",
+   "tag": "Akapol",
+   "art": "blue",
+   "icon": "home",
+   "sku": "",
+   "price": "$7.500,00",
+   "image": "catalogo/fotos/ct-poxipol-akapol-de92aab956.webp",
+   "images": [
+    "catalogo/fotos/ct-poxipol-akapol-de92aab956.webp",
+    "catalogo/fotos/ct-poxipol-akapol-246a510f3b.webp",
+    "catalogo/fotos/ct-poxipol-akapol-7e03223ef0.webp"
+   ],
+   "variants": [
+    {
+     "label": "Poxipol",
+     "price": "$7.500,00",
+     "code": ""
     }
    ]
   }
