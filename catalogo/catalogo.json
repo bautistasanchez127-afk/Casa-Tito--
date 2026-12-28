@@ -1,7 +1,7 @@
 {
  "formato": "casa-tito-catalogo",
- "version": 3,
- "publicado": "2026-12-28T21:54:28.593Z",
+ "version": 4,
+ "publicado": "2026-12-28T21:55:02.765Z",
  "productos": [
   {
    "id": "casa-tito-50",
@@ -3227,6 +3227,27 @@
      "label": "Ø 32 mm",
      "price": "$1.300,00",
      "code": "94273"
+    }
+   ]
+  },
+  {
+   "id": "ct-luz-de-emergencia-60-led-fria-light-lion",
+   "name": "Luz de emergencia 60w LED fría",
+   "brand": "Light Lion",
+   "category": "hogar",
+   "description": "Luz de emergencia LED recargable con 60 LED y luz fría. Brinda iluminación de respaldo ante cortes de energía y es apta para espacios interiores como pasillos, escaleras y áreas de circulación.",
+   "detail": "",
+   "tag": "Light Lion",
+   "art": "blue",
+   "icon": "home",
+   "sku": "430858",
+   "price": "$30.300,00",
+   "image": "catalogo/fotos/ct-luz-de-emergencia-60-led-fria-light-lion-ab2a471f1e.webp",
+   "variants": [
+    {
+     "label": "Presentación única",
+     "price": "$30.300,00",
+     "code": "430858"
     }
    ]
   }
